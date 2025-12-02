@@ -1,0 +1,280 @@
+.videoCard {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    height: fit-content;
+}
+
+.videoCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.videoCardThumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.videoCardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.videoCard:hover .videoCardImage {
+    transform: scale(1.05);
+}
+
+.videoCardOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.videoCard:hover .videoCardOverlay {
+    opacity: 1;
+}
+
+.videoCardPlayBtn {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+}
+
+.videoCardPlayBtnVisible {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.videoCardPlayIcon {
+    width: 24px;
+    height: 24px;
+    color: #333;
+    margin-left: 2px;
+}
+
+.videoCardDuration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.videoCardContent {
+    padding: 16px;
+}
+
+.videoCardTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.videoCardMeta {
+    margin-bottom: 16px;
+}
+
+.videoCardSubject,
+.videoCardClass {
+    font-size: 14px;
+    color: #666;
+    margin: 2px 0;
+}
+
+.videoCardSubject {
+    font-weight: 500;
+}
+
+.videoCardActions {
+    display: flex;
+    gap: 8px;
+}
+
+.videoCardBtn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.videoCardBtnIcon {
+    width: 16px;
+    height: 16px;
+}
+
+.videoCardBtnUpdate {
+    background: #f0f9ff;
+    color: #0369a1;
+}
+
+.videoCardBtnUpdate:hover {
+    background: #e0f2fe;
+    color: #0c4a6e;
+}
+
+.videoCardBtnDelete {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.videoCardBtnDelete:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Grid Container Styles */
+.videoGridContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 80px;
+}
+
+.videoGridTitle {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.videoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .videoGridContainer {
+        padding: 16px;
+    }
+
+    .videoGridTitle {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .videoGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .videoCardContent {
+        padding: 14px;
+    }
+
+    .videoCardTitle {
+        font-size: 15px;
+    }
+
+    .videoCardActions {
+        gap: 6px;
+    }
+
+    .videoCardBtn {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    .videoCardPlayBtn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .videoCardPlayIcon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .videoGridContainer {
+        padding: 12px;
+    }
+
+    .videoCardContent {
+        padding: 12px;
+    }
+
+    .videoCardActions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .videoCardBtn {
+        padding: 10px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .videoGrid {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 32px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .videoCard {
+        background: #1f2937;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .videoCard:hover {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .videoCardTitle {
+        color: #f9fafb;
+    }
+
+    .videoCardSubject,
+    .videoCardClass {
+        color: #d1d5db;
+    }
+
+    .videoGridTitle {
+        color: #f9fafb;
+    }
+}

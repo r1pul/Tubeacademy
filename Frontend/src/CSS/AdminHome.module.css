@@ -1,0 +1,342 @@
+/* :focus {
+    outline: 0;
+    border-color: #f08d03;
+    box-shadow: 0 0 0 4px #f08d0390;
+} */
+
+.mydict div {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+    justify-content: center;
+}
+
+.mydict input[type="radio"] {
+    clip: rect(0 0 0 0);
+    clip-path: inset(100%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.mydict input[type="radio"]:checked+span {
+    box-shadow: 0 0 0 0.0625em #f08d03;
+    background-color: #f08d030b;
+    z-index: 1;
+    color: #f08d03;
+}
+
+.label span {
+    display: block;
+    cursor: pointer;
+    background-color: #fff;
+    padding: 0.375em .75em;
+    position: relative;
+    margin-left: .0625em;
+    box-shadow: 0 0 0 0.0625em #b5bfd9;
+    letter-spacing: .05em;
+    color: #3e4963;
+    text-align: center;
+    transition: background-color .5s ease;
+}
+
+.label:first-child span {
+    border-radius: .375em 0 0 .375em;
+}
+
+.label:last-child span {
+    border-radius: 0 .375em .375em 0;
+}
+
+/* Card Design */
+
+.card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 25px;
+}
+
+.userCard {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.userCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.userCardHeader {
+  background: linear-gradient(135deg, #2d7d2d 0%, #4a9f4a 100%);
+  height: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hexagonContainer {
+  position: relative;
+  margin-top: 40px;
+}
+
+.hexagon {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  transform: rotate(30deg);
+  border-radius: 15px;
+  overflow: hidden;
+  border: 4px solid #22c55e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hexagon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  transform: rotate(-30deg);
+  border-radius: 15px;
+}
+
+.profileImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-30deg);
+  border-radius: 15px;
+}
+
+.userCardBody {
+  padding: 60px 24px 24px;
+  text-align: center;
+}
+
+.userName {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+.userRoleBadge {
+  background: #22c55e;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.userDetails {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.detailItem {
+  display: flex;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.detailLabel {
+  color: #4b5563;
+  font-weight: 500;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+
+.detailValue {
+  color: #1f2937;
+  font-weight: 400;
+  word-break: break-word;
+  margin-left: 4px;
+}
+
+.deleteButton {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.deleteButton:hover {
+  background: #dc2626;
+}
+
+.deleteButton:active {
+  transform: translateY(1px);
+}
+
+/* Demo styles */
+.demoContainer {
+  padding: 40px 20px;
+  background: #f9fafb;
+  min-height: 100vh;
+}
+
+.demoContainer h1 {
+  text-align: center;
+  color: #1f2937;
+  margin-bottom: 40px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 25px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 16px;
+  }
+
+  .userCard {
+    max-width: 100%;
+  }
+
+  .userName {
+    font-size: 20px;
+  }
+
+  .userCardBody {
+    padding: 50px 20px 20px;
+  }
+
+  .hexagon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .userCardHeader {
+    height: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .detailItem {
+    flex-direction: column;
+    margin-bottom: 12px;
+  }
+
+  .detailLabel {
+    min-width: auto;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+
+  .detailValue {
+    margin-left: 0;
+    padding-left: 16px;
+  }
+
+  .userName {
+    font-size: 18px;
+  }
+}
+
+/* Query Card Design */
+
+.queryCard {
+    border-radius: 10px;
+    display: flex;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    padding: 10px;
+}
+
+.replyForm {
+    display: flex;
+    flex-direction: column;
+    font-family: "Outfit", sans-serif;
+}
+
+.disabledInput {
+    border: none;
+    outline: none;
+    user-select: none;
+}
+
+textarea {
+    resize: none;
+}
+
+.enabledInput {
+    border: 2px solid black;
+    border-radius: 10px;
+    margin-top: 25px;
+    padding: 15px;
+    outline: none;
+}
+
+.reply {
+    display: flex;
+    align-items: center;
+    font-family: inherit;
+    width: 35%;
+    margin-top: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 17px;
+    padding: 0.8em 1.3em 0.8em 0.9em;
+    color: white;
+    background: #ad5389;
+    background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+    border: none;
+    letter-spacing: 0.05em;
+    border-radius: 16px;
+}
+
+.reply .svg {
+    margin-right: 10px;
+    transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.reply span {
+    transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.reply:hover .svg {
+    transform: translateX(5px) rotate(45deg);
+}
+
+.reply:hover span {
+    transform: translateX(7px);
+}
